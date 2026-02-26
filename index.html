@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYC Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#f6f9ff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/* ================= Animated Gradient Background ================= */
+
+.bg-gradient{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(120deg,#e3f2ff,#f3e8ff,#ffffff);
+    background-size:200% 200%;
+    animation:gradientMove 12s ease infinite;
+    z-index:-4;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Glass Blobs */
+
+.blob{
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.4;
+    z-index:-3;
+    animation:float 14s ease-in-out infinite alternate;
+}
+
+.blob1{background:#a0c4ff; top:-150px; left:-120px;}
+.blob2{background:#d0bfff; bottom:-180px; right:-150px; animation-delay:4s;}
+
+@keyframes float{
+    from{transform:translateY(0px);}
+    to{transform:translateY(80px);}
+}
+
+/* ================= Navbar ================= */
+
+nav{
+    position:fixed;
+    width:100%;
+    padding:22px 12%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.6);
+    z-index:100;
+}
+
+nav h1{
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:30px;
+    position:relative;
+    transition:0.3s;
+}
+
+nav a:hover{color:#6c63ff;}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    bottom:-6px;
+    left:0;
+    background:#6c63ff;
+    transition:0.3s;
+}
+
+nav a:hover::after{width:100%;}
+
+/* ================= Hero ================= */
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h2{
+    font-size:56px;
+    max-width:900px;
+    line-height:1.2;
+    margin-bottom:25px;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.hero p{
+    font-size:20px;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+/* Buttons */
+
+.btn{
+    margin-top:40px;
+    padding:14px 36px;
+    border-radius:30px;
+    border:none;
+    background:#6c63ff;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:500;
+}
+
+.btn:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 40px rgba(108,99,255,0.3);
+}
+
+/* ================= Sections ================= */
+
+.section{
+    padding:150px 12%;
+    text-align:center;
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+
+.section.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.section h2{
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+.section p{
+    max-width:700px;
+    margin:auto;
+    opacity:0.7;
+}
+
+/* Cards */
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:70px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    padding:50px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(20px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.05);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+}
+
+/* Contact */
+
+.contact-box{
+    font-size:20px;
+    line-height:2.4;
+}
+
+.contact-box a{
+    color:#6c63ff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.contact-box a:hover{opacity:0.7;}
+
+footer{
+    padding:50px;
+    text-align:center;
+    opacity:0.5;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+    .hero h2{font-size:32px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<nav>
+    <h1>GYC Studio</h1>
+    <div>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h2 id="hero-title">Designing Brands That Speak.<br>Creating Ads That Convert.</h2>
+    <p id="hero-sub">Logo Design • AI Advertisement Videos • Creative Banners</p>
+
+    <div>
+        <a href="https://wa.me/919014176643" target="_blank">
+            <button class="btn">WhatsApp</button>
+        </a>
+        <a href="https://instagram.com/mr_gyc_" target="_blank">
+            <button class="btn">Instagram</button>
+        </a>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About GYC Studio</h2>
+    <p>
+        We create refined brand identities, AI-powered advertisement films,
+        and visually elegant banner creatives built for modern digital presence.
+    </p>
+</section>
+
+<section class="section" id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+        <div class="card">Logo Design</div>
+        <div class="card">AI Advertisement Videos</div>
+        <div class="card">Banner Design</div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact</h2>
+    <div class="contact-box">
+        📱 WhatsApp: <a href="https://wa.me/919014176643">9014176643</a><br>
+        📷 Instagram: <a href="https://instagram.com/mr_gyc_">@mr_gyc_</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 GYC Studio. All Rights Reserved.
+</footer>
+
+<script>
+/* Hero entrance animation */
+window.addEventListener("load",()=>{
+    document.getElementById("hero-title").style.transition="1.2s ease";
+    document.getElementById("hero-sub").style.transition="1.4s ease";
+    document.getElementById("hero-title").style.opacity="1";
+    document.getElementById("hero-title").style.transform="translateY(0)";
+    document.getElementById("hero-sub").style.opacity="0.8";
+    document.getElementById("hero-sub").style.transform="translateY(0)";
+});
+
+/* Scroll reveal */
+const sections=document.querySelectorAll(".section");
+
+function reveal(){
+    const trigger=window.innerHeight*0.85;
+    sections.forEach(sec=>{
+        const top=sec.getBoundingClientRect().top;
+        if(top<trigger){
+            sec.classList.add("visible");
+        }
+    });
+}
+
+window.addEventListener("scroll",reveal);
+reveal();
+</script>
+
+</body>
+</html>
